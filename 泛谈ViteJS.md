@@ -51,9 +51,14 @@ JS是一门动态类型语言，表现十分灵活；
 
 ### 目录结构
 
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/1.png)
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/2.png)
+
 ViteJS的目录结构十分简单，开发只需关注3个文件夹：build(构建)、src(源码)、test(测试)。
 
 ### 源码结构
+
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/3.png)
 
 由ViteJS是一个工具包集合 以及 选择的包管理工具lerna，已经决定了ViteJS将是一个脉络清晰的平铺化管理结构，每一个功能集将形成一个单独的文件夹，进而发展为一个单独的包。
 
@@ -64,6 +69,8 @@ ViteJS的目录结构十分简单，开发只需关注3个文件夹：build(构�
 3. 功能明确，强势的避免了修改某个功能点，造成额外bug这样的尴尬情况。
 
 ### 测试
+
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/4.png)
 
 良好的代码结构提供了更清晰的测试流程。
 
@@ -93,3 +100,53 @@ yarn: v1.15.2
 
 初始化完成，你的项目看起来像是这样
 
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/5.png)
+
+#### 连接节点
+
+**务必将 config.json 添加到. gitignore 文件中，因为接下来我们将从 config.json 当中读取你的全部配置。**
+
+1. 选择自己的测试节点，并配置到 config.json 当中的 http 选项
+2. 将自己的助记词配置到 config.json 当中的 mnemonic 选项
+
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/6.png)
+
+**开始连接节点**
+
+1. index.js 中建立HTTP服务
+2. 新建 client 用于快速调用 GoVite-RPC-API
+
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/7.png)
+
+3. `node index.js` 输出如下结果，则代表通信连接建立成功
+
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/8.png)
+
+#### 创建自己的账户
+
+1. 传入助记词 和 client，即可以创建出自己的助记词实例与节点进行通信
+2. `node index.js` 成功输出助记词，则代表实例创建成功
+
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/9.png)
+
+3. 通过 `myMnemonicAccount.getAccount({ index: 0 })` ，获取助记词下的0号地址实例
+
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/10.png)
+
+4. getBalance接口可以获取到账户余额以及在途金额
+
+#### 开始发送交易
+
+1. 为自己抵押一些配额，并通过`getPledgeQuota`接口，查看配额是否生效
+
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/11.png)
+
+2. 如果有未接收交易，则可以通过`account.autoReceiveTx();`开启自动接收交易
+
+3. 发送交易，拿自己的地址进行测试
+
+![xx](https://github.com/lovelycs/ViteJS-demo/blob/master/images/12.png)
+
+到此为止，已完成钱包基本功能。
+
+#### [查阅更多功能](https://github.com/lovelycs/ViteJS-demo)
