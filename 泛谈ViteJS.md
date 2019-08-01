@@ -1,5 +1,3 @@
-# 泛谈ViteJS
-
 ## 浅析ViteJS
 
 **ViteJS定位：JS版本的工具包集合**
